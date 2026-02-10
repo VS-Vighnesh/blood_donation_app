@@ -1,0 +1,41 @@
+[√] Flutter (Channel stable, 3.38.7, on Microsoft Windows [Version 10.0.26200.7623], locale en-US) [261ms]
+    • Flutter version 3.38.7 on channel stable at C:\flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 3b62efc2a3 (3 weeks ago), 2026-01-13 13:47:42 -0800
+    • Engine revision 78fc3012e4
+    • Dart version 3.10.7
+    • DevTools version 2.51.1
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, omit-legacy-version-file, enable-lldb-debugging
+
+[√] Windows Version (11 Home Single Language 64-bit, 25H2, 2009) [877ms]
+
+[√] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [1,933ms]
+    • Android SDK at C:\Users\Vighnesh\AppData\Local\Android\Sdk
+    • Emulator version 36.3.10.0 (build_id 14472402) (CL:N/A)
+    • Platform android-36, build-tools 36.1.0
+    • ANDROID_HOME = C:\Users\Vighnesh\AppData\Local\Android\Sdk
+    • ANDROID_SDK_ROOT = C:\Users\Vighnesh\AppData\Local\Android\Sdk
+    • Java binary at: C:\Program Files\Android\Android Studio\jbr\bin\java
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 21.0.8+-14196175-b1038.72)
+    • All Android licenses accepted.
+
+[√] Chrome - develop for the web [12ms]
+    • Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[X] Visual Studio - develop Windows apps [11ms]
+    X Visual Studio not installed; this is necessary to develop Windows apps.
+      Download at https://visualstudio.microsoft.com/downloads/.
+      Please install the "Desktop development with C++" workload, including all of its default components
+
+[√] Connected device (4 available) [409ms]
+    • CPH2491 (mobile)  • JJW4696HEAQOG6NJ • android-arm64  • Android 15 (API 35)
+    • Windows (desktop) • windows          • windows-x64    • Microsoft Windows [Version 10.0.26200.7623]
+    • Chrome (web)      • chrome           • web-javascript • Google Chrome 144.0.7559.110
+    • Edge (web)        • edge             • web-javascript • Microsoft Edge 144.0.3719.104
+
+[√] Network resources [439ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 1 category.

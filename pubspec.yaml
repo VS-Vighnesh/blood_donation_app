@@ -1,0 +1,31 @@
+name: blood_donation_app
+description: A Blood Donation App
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: any
+  firebase_auth: any
+  cloud_firestore: any
+  cupertino_icons: any
+  google_fonts: any
+  intl: any
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.13.1
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/blood_drop_logo.png"
+  adaptive_icon_background: "#C62828"
+  adaptive_icon_foreground: "assets/icon/blood_drop_logo.png"
