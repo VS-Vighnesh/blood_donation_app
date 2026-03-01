@@ -9,6 +9,7 @@ import '../screens/emergency_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/history_screen.dart';
 import '../screens/rewards_screen.dart';
+import '../screens/forgot_password_screen.dart';
 
 class Routes {
   static const splash = '/';
@@ -21,6 +22,7 @@ class Routes {
   static const profile = '/profile';
   static const history = '/history';
   static const rewards = '/rewards';
+  static const forgotPassword = '/forgot-password';
 }
 
 class AppRoutes {
@@ -35,5 +37,6 @@ class AppRoutes {
     Routes.profile: (_) => const ProfileScreen(),
     Routes.history: (_) => const HistoryScreen(),
     Routes.rewards: (_) => const RewardsScreen(),
+    Routes.forgotPassword: (_) => const ForgotPasswordScreen(),
   };
 }

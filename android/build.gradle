@@ -1,17 +1,17 @@
+// android/build.gradle
 buildscript {
-    ext.kotlin_version = '1.9.10'
+    // ✅ Kotlin 2.1.0
+    ext.kotlin_version = '2.1.0'
     repositories {
         google()
         mavenCentral()
     }
-
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.1.0'
+        // ✅ AGP 8.7.0
+        classpath 'com.android.tools.build:gradle:8.7.0'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        
-        // CRITICAL: Google Services plugin for Firebase
-        // This line is what's missing in your current setup
-        classpath 'com.google.gms:google-services:4.4.0'
+        // ✅ Google Services classpath (required for Firebase)
+        classpath 'com.google.gms:google-services:4.4.2'
     }
 }
 
@@ -23,9 +23,11 @@ allprojects {
 }
 
 rootProject.buildDir = '../build'
+
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+
 subprojects {
     project.evaluationDependsOn(':app')
 }
