@@ -31,6 +31,10 @@ class _RegisterScreenState extends State<RegisterScreen>
   bool _isLoading = false;
   bool _passwordVisible = false;
 
+  // DOB / Age
+  DateTime? _selectedDob;
+  int? _calculatedAge;
+
   // CAPTCHA
   int _captchaNum1 = 0;
   int _captchaNum2 = 0;
@@ -87,6 +91,42 @@ class _RegisterScreenState extends State<RegisterScreen>
     return input == _captchaAnswer;
   }
 
+  int _getAge(DateTime dob) {
+    final today = DateTime.now();
+    int age = today.year - dob.year;
+    if (today.month < dob.month ||
+        (today.month == dob.month && today.day < dob.day)) {
+      age--;
+    }
+    return age;
+  }
+
+  Future<void> _pickDob() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime(now.year - 18, now.month, now.day),
+      firstDate: DateTime(now.year - 100),
+      lastDate: DateTime(now.year - 1), // at least 1 year old
+      helpText: 'Select your Date of Birth',
+      builder: (context, child) => Theme(
+        data: Theme.of(context).copyWith(
+          colorScheme: const ColorScheme.light(
+            primary: Color(0xFFE53935),
+            onPrimary: Colors.white,
+          ),
+        ),
+        child: child!,
+      ),
+    );
+    if (picked != null) {
+      setState(() {
+        _selectedDob = picked;
+        _calculatedAge = _getAge(picked);
+      });
+    }
+  }
+
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -99,6 +139,65 @@ class _RegisterScreenState extends State<RegisterScreen>
       );
       _generateCaptcha();
       setState(() {});
+      return;
+    }
+
+    // Age check
+    if (_selectedDob == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please select your date of birth.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+    if (_calculatedAge! < 18) {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: const Row(
+            children: [
+              Icon(Icons.block, color: Colors.red),
+              SizedBox(width: 8),
+              Text('Age Restriction'),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'You must be at least 18 years old to donate blood and register in this app.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.red.shade50,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  'Your age: $_calculatedAge years',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.red,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () => Navigator.pop(ctx),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      );
       return;
     }
 
@@ -263,6 +362,143 @@ class _RegisterScreenState extends State<RegisterScreen>
                           validator: (v) =>
                               v!.isEmpty ? 'Please enter phone' : null,
                         ),
+                        const SizedBox(height: 16),
+
+                        // ── Date of Birth ─────────────────────────────────
+                        GestureDetector(
+                          onTap: _pickDob,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 14),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(
+                                  AppConstants.radiusMedium),
+                              border: Border.all(
+                                color: _selectedDob == null
+                                    ? Colors.grey.shade300
+                                    : (_calculatedAge != null &&
+                                            _calculatedAge! < 18
+                                        ? Colors.red
+                                        : Colors.green),
+                                width: _selectedDob == null ? 1 : 2,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.04),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.cake_outlined,
+                                  color: _selectedDob == null
+                                      ? Colors.grey
+                                      : (_calculatedAge != null &&
+                                              _calculatedAge! < 18
+                                          ? Colors.red
+                                          : Colors.green),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Date of Birth *',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey.shade600,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        _selectedDob == null
+                                            ? 'Tap to select your DOB'
+                                            : '${_selectedDob!.day.toString().padLeft(2, '0')} / '
+                                                '${_selectedDob!.month.toString().padLeft(2, '0')} / '
+                                                '${_selectedDob!.year}',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: _selectedDob == null
+                                              ? FontWeight.normal
+                                              : FontWeight.w600,
+                                          color: _selectedDob == null
+                                              ? Colors.grey.shade400
+                                              : Colors.black87,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                // Age badge
+                                if (_calculatedAge != null)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: _calculatedAge! >= 18
+                                          ? Colors.green
+                                          : Colors.red,
+                                      borderRadius:
+                                          BorderRadius.circular(20),
+                                    ),
+                                    child: Text(
+                                      _calculatedAge! >= 18
+                                          ? '$_calculatedAge yrs ✓'
+                                          : '$_calculatedAge yrs ✗',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                if (_selectedDob == null)
+                                  Icon(Icons.arrow_drop_down,
+                                      color: Colors.grey.shade400),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        // Under-18 warning
+                        if (_calculatedAge != null && _calculatedAge! < 18)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: Colors.red.shade50,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                    color: Colors.red.shade200),
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.warning_amber,
+                                      color: Colors.red, size: 18),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      'You must be 18 or older to register. '
+                                      'You are $_calculatedAge years old.',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        // ─────────────────────────────────────────────────
+
                         const SizedBox(height: 16),
 
                         // Blood Group
